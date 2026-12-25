@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Mercan-kırmızı merkez daire -->
+    <path
+        android:fillColor="#F43F5E"
+        android:pathData="M54,28a23,23 0 1,0 0,46a23,23 0 1,0 0,-46z" />
+    <!-- Beyaz indirme oku -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M51,38h6v14h7l-10,12l-10,-12h7z" />
+    <!-- Alt tepsi çizgisi -->
+    <path
+        android:fillColor="#F1F5F9"
+        android:pathData="M37,77h34a2.5,2.5 0 0,1 0,5h-34a2.5,2.5 0 0,1 0,-5z" />
+</vector>
