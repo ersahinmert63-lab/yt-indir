@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>yt-indir</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Aurora arka plan ışıltısı -->
+  <div class="aurora">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- Üst çubuk -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 28 28" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7c5cff"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <rect width="28" height="28" rx="8" fill="url(#logoGrad)"/>
+          <path d="M14 7v10m0 0l-4-4m4 4l4-4M8 20.5h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <div class="brand-text">
+          <div class="brand-title">yt-indir</div>
+          <div class="brand-sub" id="downloadDir">İndirme klasörü yükleniyor…</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="adb-chip" id="adbChip" role="button" tabindex="0" aria-label="ADB bağlantısını yenile" title="ADB bağlantısını yenile">
+          <span class="dot" id="adbDot"></span>
+          <span id="adbText">Cihaz yok</span>
+        </div>
+        <button class="btn btn-outline" id="openFolderBtn" onclick="yt.openFolder()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Klasörü Aç
+        </button>
+      </div>
+    </header>
+
+    <!-- Akıllı giriş kartı -->
+    <section class="card" id="inputCard">
+      <div class="pill-tabs" role="tablist" aria-label="Giriş modu">
+        <button class="pill active" id="tabSingle" role="tab" data-mode="single" onclick="yt.setMode('single')">Tekli URL</button>
+        <button class="pill" id="tabBulk" role="tab" data-mode="bulk" onclick="yt.setMode('bulk')">Toplu URL</button>
+        <div class="pill-slider" id="pillSlider"></div>
+      </div>
+
+      <!-- Tekli mod -->
+      <div class="mode-panel" id="panelSingle">
+        <div class="input-row">
+          <input type="url" id="urlInput" placeholder="YouTube veya desteklenen platform linkini yapıştırın…" autocomplete="off">
+          <button class="btn btn-outline" id="pasteBtn" onclick="yt.pasteFromClipboard()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/></svg>
+            Panodan Yapıştır
+          </button>
+          <button class="btn btn-outline" id="previewBtn" onclick="yt.previewUrl()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Önizle
+          </button>
+        </div>
+        <div class="preview-card" id="previewCard" style="display:none">
+          <img class="preview-thumb" id="previewThumb" src="" alt="">
+          <div class="preview-info">
+            <div class="preview-title" id="previewTitle">–</div>
+            <div class="preview-meta" id="previewMeta">–</div>
+            <div class="preview-res" id="previewRes"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toplu mod -->
+      <div class="mode-panel hidden" id="panelBulk">
+        <textarea id="bulkTextarea" rows="4" placeholder="Satır başına bir URL yazın (her satır bir indirme olacaktır)…"></textarea>
+        <div class="bulk-count" id="bulkCount">Geçerli URL: 0</div>
+      </div>
+
+      <!-- Format ve kalite (tek birleşik bölüm) -->
+      <div class="options-grid">
+        <div class="field">
+          <label for="formatSelect">Format</label>
+          <select id="formatSelect"></select>
+        </div>
+        <div class="field">
+          <label for="qualitySelect">Kalite</label>
+          <select id="qualitySelect"></select>
+        </div>
+      </div>
+
+      <!-- Format detayı, uyumluluk ve tahmini boyut çubuğu -->
+      <div class="format-info-bar" id="formatInfoBar" aria-live="polite">
+        <div class="format-info-left">
+          <span class="badge badge--emerald" id="formatCompatBadge" title="Mac QuickTime · iPhone · Android">✓ Mac Uyumlu</span>
+          <div class="format-detail-text" id="formatDetailText">H.264 + AAC · Mac QuickTime, Finder ve tüm telefonlarda doğrudan açılır</div>
+        </div>
+        <div class="format-info-right">
+          <div class="size-pill muted" id="sizeEstimateBadge">Önizle ile boyut gör</div>
+          <button class="btn-compare hidden" id="formatTableToggle" type="button" aria-expanded="false" onclick="yt.toggleDrawer('fmt')">
+            <span>Boyutları Karşılaştır</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Birleşik boyut karşılaştırma tablosu -->
+      <div class="format-compare-wrap" id="formatTableWrap">
+        <div class="format-table-scroll">
+          <table class="format-table" id="formatTable" aria-label="Kalite ve tahmini boyut karşılaştırma tablosu">
+            <thead>
+              <tr>
+                <th>Seçenek</th>
+                <th>Detay</th>
+                <th>Uyumluluk</th>
+                <th class="col-size">Tahmini Boyut</th>
+              </tr>
+            </thead>
+            <tbody id="formatTableBody"></tbody>
+          </table>
+        </div>
+        <div class="format-table-note">Bir satıra tıklayarak seçimi hızla değiştirebilirsiniz. MP4 çıktısı Mac QuickTime ile açılabilmesi için otomatik H.264/AAC uyumlu tutulur.</div>
+      </div>
+
+      <!-- Gelişmiş seçenekler çekmecesi -->
+      <div class="drawer">
+        <button class="drawer-header" id="advToggle" aria-expanded="false" onclick="yt.toggleDrawer('adv')">
+          <span>Gelişmiş Seçenekler</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="drawer-body" id="advBody">
+          <div class="field row2">
+            <label class="checkbox"><input type="checkbox" id="cbPlaylist"> Çalma listesini indir</label>
+            <label class="checkbox"><input type="checkbox" id="cbSponsorblock"> SponsorBlock: sponsor ve reklam bölümlerini atla</label>
+          </div>
+          <div class="field">
+            <label>Altyazı</label>
+            <select id="subsSelect">
+              <option value="off">Kapalı</option>
+              <option value="tr">Türkçe</option>
+              <option value="tr_en">Türkçe + İngilizce</option>
+            </select>
+          </div>
+          <div class="field row2">
+            <label class="checkbox"><input type="checkbox" id="cbEmbedMeta"> Metadata ve kapak resmini dosyaya göm</label>
+            <label class="checkbox" id="autosendLabel"><input type="checkbox" id="cbAutosend"> İndirilenleri telefona otomatik gönder</label>
+          </div>
+          <div class="field clip-row" id="clipRow">
+            <label>Klip başlangıç</label>
+            <input type="text" id="clipStart" placeholder="00:30">
+            <label>Klip bitiş</label>
+            <input type="text" id="clipEnd" placeholder="01:45">
+            <span class="clip-hint">Yalnızca tekli mod</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-primary btn-big" id="startBtn" onclick="yt.startDownload()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="startBtnLabel">İndir</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Sekmeli alt alan -->
+    <div class="tabs" role="tablist" aria-label="İşlem seçenekleri">
+      <button class="tab active" id="tabQueue" data-tab="queue" role="tab" onclick="yt.showPanel('queue')">Aktif Kuyruk <span class="badge" id="badgeQueue">0</span></button>
+      <button class="tab" id="tabFiles" data-tab="files" role="tab" onclick="yt.showPanel('files')">Son Dosyalar <span class="badge" id="badgeFiles">0</span></button>
+      <button class="tab" id="tabHistory" data-tab="history" role="tab" onclick="yt.showPanel('history')">Geçmiş <span class="badge" id="badgeHistory">0</span></button>
+      <div class="tab-slider" id="tabSlider"></div>
+    </div>
+
+    <!-- Aktif kuyruk -->
+    <section class="panel active" id="panelQueue">
+      <div class="panel-header">
+        <h3>Aktif Kuyruk</h3>
+        <button class="btn btn-sm btn-danger" id="clearDoneBtn" onclick="yt.clearDone()">Bitenleri Temizle</button>
+      </div>
+      <div class="queue-list" id="queueList">
+        <div class="empty"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 16h6"/><path d="M9 12h6"/></svg><p>Henüz aktif indirme yok.</p></div>
+      </div>
+    </section>
+
+    <!-- Son dosyalar -->
+    <section class="panel hidden" id="panelFiles">
+      <div class="panel-header"><h3>Son Dosyalar</h3></div>
+      <div class="file-list" id="fileList"></div>
+    </section>
+
+    <!-- Geçmiş -->
+    <section class="panel hidden" id="panelHistory">
+      <div class="panel-header">
+        <h3>Geçmiş</h3>
+        <button class="btn btn-sm btn-danger" id="clearHistoryBtn" onclick="yt.clearHistory()">Geçmişi Temizle</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+  </div>
+
+  <div id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

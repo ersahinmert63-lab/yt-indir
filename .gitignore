@@ -1,0 +1,11 @@
+history.json
+indirilenler/
+.DS_Store
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
+.venv/
+packaging/AppIcon.iconset/
+bin/
