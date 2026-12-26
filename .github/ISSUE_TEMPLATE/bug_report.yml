@@ -1,0 +1,43 @@
+name: Hata Bildirimi (Bug Report)
+description: Beklenmeyen bir davranış veya çökme bildirin.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Hata açıklaması
+      description: Ne oldu? Kısa ve net biçimde açıklayın.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Tekrarlama adımları
+      description: Hatayı yeniden oluşturmak için izlenecek adımlar.
+      placeholder: |
+        1. Uygulamayı aç
+        2. ...
+        3. Hata oluşuyor
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Beklenen vs Gerçekleşen davranış
+      description: Normalde ne olmalıydı ve bunun yerine ne oldu?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Cihaz / İşletim sistemi / Sürüm
+      placeholder: "Örn: Oppo Find N5, Android 15, v1.3.0 / macOS 15"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log veya ekran görüntüsü (varsa)
+      description: Lütfen API anahtarı, token veya kişisel veri paylaşmayın.
+    validations:
+      required: false

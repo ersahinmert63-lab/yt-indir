@@ -1,0 +1,26 @@
+name: Öneri / Özellik İsteği (Feature Request)
+description: Yeni bir özellik, iyileştirme veya tasarım fikri önerin.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Çözmek istediğiniz sorun veya ihtiyaç
+      description: Bu özellik hangi eksikliği gideriyor veya neyi kolaylaştırıyor?
+      placeholder: Örneğin...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Önerilen çözüm
+      description: Nasıl çalışmasını istersiniz?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Ek bilgiler / Alternatifler
+      description: Varsa ekran görüntüsü, örnek kullanım veya alternatif öneriler.
+    validations:
+      required: false
